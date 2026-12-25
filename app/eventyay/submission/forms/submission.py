@@ -182,7 +182,7 @@ class InfoForm(
             if (
                 not self.event.tracks.exists()
                 or instance
-                and instance.state != SubmissionStates.SUBMITTED
+                and instance.state not in (SubmissionStates.DRAFT, SubmissionStates.SUBMITTED)
             ):
                 self.fields.pop('track')
                 return
